@@ -113,6 +113,7 @@ src/
 │   └── api.ts            # API communication functions
 │
 ├── pages/
+│   ├── Metrics.tsx       # Metrics page
 │   ├── Home.tsx          # Search page
 │   └── Details.tsx       # Detail page (movie / people)
 │
@@ -136,11 +137,15 @@ src/
 | -------------------- | ----------------------------- |
 | `/`                  | Search home                   |
 | `/details/:type/:id` | Detail page (movie or people) |
+| `/metrics`           | Metrics page                  |
+
 
 Examples:
 
 * `/details/movie/1`
 * `/details/people/3`
+* `/metrics`
+
 
 ---
 
