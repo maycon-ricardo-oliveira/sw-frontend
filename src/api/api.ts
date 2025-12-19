@@ -28,7 +28,7 @@ export const getDetails = async (
 /* METRICS (mantém igual) */
 export const getMetrics = async () => {
   const { data } = await api.get("/metrics");
-  return data.data;
+  return data;
 };
 
 export async function getRelated(urls: string[], type: "movie" | "people") {
