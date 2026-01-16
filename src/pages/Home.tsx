@@ -1,4 +1,3 @@
-// src/pages/Home.tsx
 import { useState } from "react";
 import { Sidebar } from "../components/layout/Sidebar";
 import { SearchForm } from "../components/search/SearchForm";

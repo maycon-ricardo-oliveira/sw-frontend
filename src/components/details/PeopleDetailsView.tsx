@@ -56,13 +56,16 @@ export function PeopleDetailsView({
               <ul className="text-sm space-y-1">
                 {!loadingRelated &&
                   related.map((item) => (
-                    <button
-                      key={item.id}
-                      onClick={() => navigate(item.link)}
-                      className="text-blue-600 hover:underline mr-2"
-                    >
-                      {item.label}
-                    </button>
+                    <li>
+                      <button
+                        key={item.id}
+                        onClick={() => navigate(item.link)}
+                        className="text-blue-600 hover:underline mr-2"
+                      >
+                        {item.label}
+                      </button>
+                    </li>
+                    
                   ))}
               </ul>
             ) : (

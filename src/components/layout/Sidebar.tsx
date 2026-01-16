@@ -1,4 +1,3 @@
-// src/components/layout/Sidebar.tsx
 import { useNavigate } from "react-router-dom";
 
 interface Props {
@@ -16,13 +15,14 @@ export function Sidebar({ menuOpen, toggle }: Props) {
       `}
     >
       <button
-        onClick={toggle}
-        className="w-full h-12 border-b border-[#dadada] font-bold"
+        aria-label={menuOpen ? "Collapse menu" : "Expand menu"}
+        aria-expanded={menuOpen}
       >
         {menuOpen ? "≪" : "≫"}
       </button>
 
-      <div className="p-2 space-y-2">
+      <nav className="p-2 space-y-2" aria-label="Main navigation">
+
         <button
           onClick={() => navigate("/")}
           className="w-full text-left text-sm px-2 py-1 font-bold hover:bg-gray-100 rounded"
@@ -36,7 +36,7 @@ export function Sidebar({ menuOpen, toggle }: Props) {
         >
           {menuOpen && "Metrics"}
         </button>
-      </div>
+      </nav>
     </div>
   );
 }

@@ -34,13 +34,16 @@ export function MovieDetailsView({ movie, related, loadingRelated }: Props) {
             <div className="text-sm text-blue-600 flex flex-wrap gap-1">
               {!loadingRelated &&
                 related.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => navigate(item.link)}
-                    className="text-blue-600 hover:underline mr-2"
-                  >
-                    {item.label}
-                  </button>
+                  <li>
+                    <button
+                      key={item.id}
+                      onClick={() => navigate(item.link)}
+                      className="text-blue-600 hover:underline mr-2"
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                  
                 ))}
             </div>
           </div>
@@ -48,6 +51,7 @@ export function MovieDetailsView({ movie, related, loadingRelated }: Props) {
 
         <button
           onClick={() => navigate("/")}
+          aria-label="Back to search page"
           className="py-[4px] px-6 rounded-full font-bold text-white transition bg-[#0ab463] text-white hover:bg-[#089954]"
         >
           BACK TO SEARCH

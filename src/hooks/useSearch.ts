@@ -6,7 +6,7 @@ export type SearchType = "people" | "movie";
 export function useSearch() {
   const [type, setType] = useState<SearchType>("people");
   const [term, setTerm] = useState("");
-  const [results, setResults] = useState<any[]>([]);
+  const [results, setResults] = useState<Array<{ id: string }>>([]);
   const [loading, setLoading] = useState(false);
 
   const isDisabled = !term.trim() || loading;

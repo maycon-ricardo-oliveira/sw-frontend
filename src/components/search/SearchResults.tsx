@@ -24,9 +24,9 @@ export function SearchResults({ results, loading, type }: Props) {
       )}
 
       {!loading && results.length > 0 && (
-        <div>
+        <ul>
           {results.map((item) => (
-            <div
+            <li
               key={item.id}
               className="flex justify-between items-center border-b font-bold border-b-[#c4c4c4] py-2"
             >
@@ -40,13 +40,17 @@ export function SearchResults({ results, loading, type }: Props) {
               >
                 SEE DETAILS
               </button>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       {!loading && results.length === 0 && (
-        <div className="flex flex-1 items-center justify-center text-center">
+        <div 
+          className="flex flex-1 items-center justify-center text-center"
+          role="status"
+          aria-live="polite"
+        >
           <div>
             <p className="text-sm font-semibold text-gray-400">
               There are zero matches.
