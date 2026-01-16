@@ -1,4 +1,3 @@
-// src/hooks/useSearch.ts
 import { useState, useCallback } from "react";
 import { searchItems } from "../api/api";
 
