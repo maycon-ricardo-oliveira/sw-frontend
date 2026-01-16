@@ -5,7 +5,7 @@ interface Props {
   toggle(): void;
 }
 
-export function Sidebar({ menuOpen, toggle }: Props) {
+export function Sidebar({ menuOpen }: Props) {
   const navigate = useNavigate();
 
   return (
