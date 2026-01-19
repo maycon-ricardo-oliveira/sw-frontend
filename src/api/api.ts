@@ -31,17 +31,3 @@ export const getMetrics = async () => {
   return data;
 };
 
-export async function getRelated(urls: string[], type: "movie" | "people") {
-  const requests = urls
-    .map(extractId)
-    .filter(Boolean)
-    .map((id) => getDetails(type, id));
-
-  const responses = await Promise.all(requests);
-
-  return responses.map((res:any) => ({
-    id: res.id,
-    label: type === "movie" ? res.title : res.name,
-    link: `/details/${type}/${res.id}`,
-  }));
-}

@@ -2,12 +2,10 @@ import { useNavigate } from "react-router-dom";
 import type { MovieDetails } from "../../types";
 
 interface Props {
-  movie: MovieDetails & { characters?: string[] };
-  related: any[];
-  loadingRelated: boolean;
-}
+  movie: MovieDetails;
+};
 
-export function MovieDetailsView({ movie, related, loadingRelated }: Props) {
+export function MovieDetailsView({ movie }: Props) {
   const navigate = useNavigate();
 
   return (
@@ -31,28 +29,28 @@ export function MovieDetailsView({ movie, related, loadingRelated }: Props) {
               Characters
             </h2>
 
-            <div className="text-sm text-blue-600 flex flex-wrap gap-1">
-              {!loadingRelated &&
-                related.map((item) => (
-                  <li>
-                    <button
-                      key={item.id}
-                      onClick={() => navigate(item.link)}
-                      className="text-blue-600 hover:underline mr-2"
-                    >
-                      {item.label}
-                    </button>
-                  </li>
-                  
+            {movie.characters?.length > 0 ? (
+              <div className="text-sm text-blue-600 flex flex-wrap gap-1">
+                {movie.characters.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => navigate(item.url)}
+                    className="text-blue-600 hover:underline mr-2"
+                  >
+                    {item.name}
+                  </button>
                 ))}
-            </div>
+              </div>
+            ) : (
+              <p className="text-sm text-gray-400">No characters</p>
+            )}
           </div>
         </div>
 
         <button
           onClick={() => navigate("/")}
           aria-label="Back to search page"
-          className="py-[4px] px-6 rounded-full font-bold text-white transition bg-[#0ab463] text-white hover:bg-[#089954]"
+          className="py-[4px] px-6 rounded-full font-bold text-white transition bg-[#0ab463] hover:bg-[#089954]"
         >
           BACK TO SEARCH
         </button>

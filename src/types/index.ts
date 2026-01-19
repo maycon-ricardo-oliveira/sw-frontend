@@ -8,6 +8,18 @@ export interface People {
   name: string;
 }
 
+export interface RelatedMovie {
+  id: string;
+  title: string;
+  url: string;
+}
+
+export interface RelatedPeople {
+  id: string;
+  name: string;
+  url: string;
+}
+
 export interface MovieDetails {
   id: string;
   title: string;
@@ -16,6 +28,7 @@ export interface MovieDetails {
   producer: string;
   releaseDate: string;
   openingCrawl: string;
+  characters: RelatedPeople[];
 }
 
 export interface PeopleDetails {
@@ -27,5 +40,5 @@ export interface PeopleDetails {
   height: string;
   mass: string;
   birthYear: string;
-  movies: string[];
+  movies: RelatedMovie[];
 }
