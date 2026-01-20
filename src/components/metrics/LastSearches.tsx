@@ -1,24 +1,34 @@
-interface Props {
-  searches: {
-    type: string;
-    term: string;
-    at: string;
-  }[];
+import { MetricsCard } from "./MetricsCard";
+
+interface Search {
+  type: string;
+  term: string | null;
+  at: string;
 }
 
-export function LastSearches({ searches }: Props) {
+export function LastSearches({
+  searches,
+}: {
+  searches: Search[];
+}) {
   return (
-    <div className="bg-white border border-[#dadada] rounded p-4 shadow">
-      <h2 className="font-bold mb-2">Last Searches</h2>
-
-      {searches.map((item, index) => (
-        <div
-          key={index}
-          className="text-sm border-b border-b-[#c4c4c4] py-1"
-        >
-          {item.type} — {item.term}
-        </div>
-      ))}
-    </div>
+    <MetricsCard title="Last Searches" emoji="🕒">
+      {searches.length ? (
+        <ul className="text-sm space-y-1">
+          {searches.map((s, i) => (
+            <li key={i} className="flex justify-between">
+              <span>
+                {s.type} — {s.term ?? "N/A"}
+              </span>
+              <span className="text-gray-400">
+                {new Date(s.at).toLocaleTimeString()}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-gray-400">No recent searches</p>
+      )}
+    </MetricsCard>
   );
 }

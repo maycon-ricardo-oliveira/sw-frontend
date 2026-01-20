@@ -1,21 +1,31 @@
 import { useMetrics } from "../hooks/useMetrics";
+import { Loading } from "../components/layout/Loading";
 import { TotalSearches } from "../components/metrics/TotalSearches";
 import { TopTerms } from "../components/metrics/TopTerms";
 import { LastSearches } from "../components/metrics/LastSearches";
+import { AppLayout } from "../components/layout/AppLayout";
 
 export default function Metrics() {
   const { data, loading } = useMetrics();
 
   if (loading) {
-    return <p className="p-6">Loading...</p>;
+    return (
+      <AppLayout>
+        <Loading label="Loading metrics..." />
+      </AppLayout>
+    );
   }
 
   if (!data) {
-    return <p className="p-6">No metrics available</p>;
+    return (
+      <AppLayout>
+        <p className="p-6">No metrics available</p>
+      </AppLayout>
+    );
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
+    <AppLayout>
       <div className="max-w-5xl mx-auto space-y-6">
         <TotalSearches data={data.totalSearchesByType} />
 
@@ -32,6 +42,6 @@ export default function Metrics() {
 
         <LastSearches searches={data.lastSearches} />
       </div>
-    </div>
+    </AppLayout>
   );
 }

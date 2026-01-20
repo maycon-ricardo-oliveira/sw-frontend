@@ -1,7 +1,9 @@
 import { useParams } from "react-router-dom";
+import { AppLayout } from "../components/layout/AppLayout";
 import { useDetails } from "../hooks/useDetails";
 import { MovieDetailsView } from "../components/details/MovieDetailsView";
 import { PeopleDetailsView } from "../components/details/PeopleDetailsView";
+import { Loading } from "../components/layout/Loading";
 
 export default function Details() {
   const { type, id } = useParams<{
@@ -11,13 +13,29 @@ export default function Details() {
 
   const { data, loading, error } = useDetails(type, id);
 
-  if (loading) return <p className="p-6">Loading...</p>;
-  if (error) return <p className="p-6">{error}</p>;
-  if (!data || !type) return <p className="p-6">Not found</p>;
-
-  if (type === "movie") {
-    return <MovieDetailsView movie={data as any} />;
+  if (loading) {
+    return (
+      <AppLayout>
+        <Loading label="Loading details..." />
+      </AppLayout>
+    );
   }
 
-  return <PeopleDetailsView person={data as any} />;
+  if (error || !data || !type) {
+    return (
+      <AppLayout>
+        <p className="p-6 text-gray-500">Not found</p>
+      </AppLayout>
+    );
+  }
+
+  return (
+    <AppLayout>
+      {type === "movie" ? (
+        <MovieDetailsView movie={data as any} />
+      ) : (
+        <PeopleDetailsView person={data as any} />
+      )}
+    </AppLayout>
+  );
 }

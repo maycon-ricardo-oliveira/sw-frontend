@@ -1,42 +1,37 @@
-import { useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
-interface Props {
-  menuOpen: boolean;
-  toggle(): void;
-}
-
-export function Sidebar({ menuOpen }: Props) {
-  const navigate = useNavigate();
-
+export function Sidebar() {
   return (
-    <div
-      className={`bg-white border-r border-[#dadada] transition-all duration-300
-        ${menuOpen ? "w-48" : "w-12"}
-      `}
-    >
-      <button
-        aria-label={menuOpen ? "Collapse menu" : "Expand menu"}
-        aria-expanded={menuOpen}
-      >
-        {menuOpen ? "≪" : "≫"}
-      </button>
+    <aside className="w-56 bg-white border-r border-[#dadada] p-4">
+      <h1 className="text-xl font-bold mb-6">📊 Star Metrics</h1>
 
-      <nav className="p-2 space-y-2" aria-label="Main navigation">
-
-        <button
-          onClick={() => navigate("/")}
-          className="w-full text-left text-sm px-2 py-1 font-bold hover:bg-gray-100 rounded"
+      <nav className="flex flex-col gap-2 text-sm">
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            `px-3 py-2 rounded font-medium ${
+              isActive
+                ? "bg-[#0ab463] text-white"
+                : "text-gray-700 hover:bg-gray-100"
+            }`
+          }
         >
-          {menuOpen && "Home"}
-        </button>
+          🔍 Search
+        </NavLink>
 
-        <button
-          onClick={() => navigate("/metrics")}
-          className="w-full text-left text-sm px-2 py-1 font-bold hover:bg-gray-100 rounded"
+        <NavLink
+          to="/metrics"
+          className={({ isActive }) =>
+            `px-3 py-2 rounded font-medium ${
+              isActive
+                ? "bg-[#0ab463] text-white"
+                : "text-gray-700 hover:bg-gray-100"
+            }`
+          }
         >
-          {menuOpen && "Metrics"}
-        </button>
+          📈 Metrics
+        </NavLink>
       </nav>
-    </div>
+    </aside>
   );
 }

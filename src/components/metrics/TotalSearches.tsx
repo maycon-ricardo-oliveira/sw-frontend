@@ -1,19 +1,20 @@
-interface Props {
-  data: {
-    people: number;
-    movie: number;
-  };
-}
+import { MetricsCard } from "./MetricsCard";
 
-export function TotalSearches({ data }: Props) {
+export function TotalSearches({
+  data,
+}: {
+  data: { people: number; movie: number };
+}) {
   return (
-    <section 
-      aria-labelledby="total-searches-title"
-    
-      className="bg-white border border-[#dadada] rounded p-4 shadow">
-      <h2 id="total-searches-title">Total Searches</h2>
-      <p className="text-sm">People: {data.people}</p>
-      <p className="text-sm">Movies: {data.movie}</p>
-    </section>
+    <MetricsCard title="Total Searches" emoji="📊">
+      <div className="flex justify-between text-sm">
+        <span>People</span>
+        <strong>{data.people}</strong>
+      </div>
+      <div className="flex justify-between text-sm">
+        <span>Movies</span>
+        <strong>{data.movie}</strong>
+      </div>
+    </MetricsCard>
   );
 }
